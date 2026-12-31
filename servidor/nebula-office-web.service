@@ -1,0 +1,7 @@
+[Unit]
+Description=Actualiza la web de Nebula Office
+
+[Service]
+Type=oneshot
+ExecStart=%h/services/nebula-office-web/actualizar.sh
+TimeoutStartSec=120

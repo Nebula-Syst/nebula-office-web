@@ -1,0 +1,55 @@
+name: Publicar
+
+# Prueba la web en cada cambio. En main, y cada hora por si hay versión nueva de
+# una app, deja el sitio generado en la rama «publicada»; el servidor lo recoge de
+# ahí. El repo es público, así que aquí no hay claves ni acceso al servidor.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-${{ github.ref }}
+
+jobs:
+  probar:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm test
+
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Leer las últimas versiones de las apps
+        run: npm run releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm test
+      - name: Dejar la web en la rama «publicada»
+        run: |
+          if git fetch -q --depth 1 origin publicada; then parent=(-p FETCH_HEAD); else parent=(); fi
+          git add -f dist
+          tree=$(git write-tree --prefix=dist/)
+          if [ ${#parent[@]} -gt 0 ] && [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "Sin cambios: no hay nada que publicar"; exit 0
+          fi
+          export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Web generada desde ${GITHUB_SHA::7}")
+          git push origin "$commit:refs/heads/publicada"

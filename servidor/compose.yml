@@ -1,0 +1,17 @@
+name: nebula-office-web
+
+services:
+  web:
+    image: nginx:1-alpine
+    restart: unless-stopped
+    # Solo se llega a través del túnel de Cloudflare de esta misma máquina.
+    ports:
+      - '127.0.0.1:${PUERTO:-13040}:80'
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/srv/web:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1/']
+      interval: 30s
+      timeout: 5s
+      retries: 3

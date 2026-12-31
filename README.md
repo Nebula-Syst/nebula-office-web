@@ -1,6 +1,6 @@
 # Nebula Office Web
 
-La web de Nebula Office: presenta la suite completa y enlaza las descargas de las apps publicadas. Irá en `office.nebulasyst.com`; todavía no está publicada.
+La web de Nebula Office: presenta la suite completa y enlaza las descargas de las apps publicadas. Va en `office.nebulasyst.com`.
 
 HTML estático, sin dependencias ni servicios externos: las tipografías, los iconos y las capturas van en la propia web.
 
@@ -13,9 +13,20 @@ npm run releases   # lee de GitHub las últimas versiones de las apps
 
 Hace falta Node.js 22 o posterior. No hay que instalar nada más.
 
-## Cuando sale una versión de una app
+## Despliegue
 
-`npm run releases` actualiza `data/releases.json` (versión, tamaños y enlaces). Después hay que volver a generar la web.
+Es automático. Al llegar un cambio a `main`, GitHub prueba la web, la genera y la deja en la rama `publicada`; server2 mira esa rama cada dos minutos y cambia de versión sin cortes. Si fallan las pruebas, se queda la anterior.
+
+Cada hora se leen también las últimas versiones de las apps, así que las descargas se ponen al día solas. Para no esperar: Actions → Publicar → Run workflow.
+
+El servidor recoge la web, nadie entra en él: el repo es público y no guarda ninguna clave. En server2 vive en `~/services/nebula-office-web`, con los archivos de `servidor/`; si cambias esa carpeta, hay que copiarla a mano.
+
+```sh
+./actualizar.sh            # busca la última ahora
+./actualizar.sh <commit>   # vuelve a una de las tres últimas y se queda en ella
+systemctl --user list-timers nebula-office-web.timer
+journalctl --user -u nebula-office-web
+```
 
 ## Cuando se termina una app nueva
 
