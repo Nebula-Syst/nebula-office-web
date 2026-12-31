@@ -1,0 +1,14 @@
+{
+  "name": "nebula-office-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "releases": "node scripts/releases.mjs",
+    "test": "node scripts/build.mjs && node --test"
+  }
+}

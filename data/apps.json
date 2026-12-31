@@ -1,0 +1,532 @@
+[
+  {
+    "id": "documents",
+    "name": "Documents",
+    "area": "Ofimática",
+    "desc": "Textos, informes y cartas.",
+    "instead": "Word",
+    "ready": false,
+    "search": "escribir redactar documento texto carta informe docs pages",
+    "fold": "#b5d8ff"
+  },
+  {
+    "id": "spreadsheet",
+    "name": "Spreadsheet",
+    "area": "Ofimática",
+    "desc": "Hojas de cálculo y gráficos.",
+    "instead": "Excel",
+    "ready": false,
+    "search": "calcular tabla numeros formulas sheets numbers csv",
+    "fold": "#a5ecf7"
+  },
+  {
+    "id": "presentation",
+    "name": "Presentation",
+    "area": "Ofimática",
+    "desc": "Diapositivas para contar algo.",
+    "instead": "PowerPoint",
+    "ready": false,
+    "search": "presentaciones charla exponer slides keynote",
+    "fold": "#f3bcfb"
+  },
+  {
+    "id": "notes",
+    "name": "Notes",
+    "area": "Ofimática",
+    "desc": "Cuadernos donde escribes en cualquier punto.",
+    "instead": "OneNote",
+    "ready": true,
+    "search": "apuntes apuntar libreta notas evernote",
+    "fold": "#d9b8ff"
+  },
+  {
+    "id": "mark",
+    "name": "Mark",
+    "area": "Ofimática",
+    "desc": "Markdown con el resultado al lado.",
+    "instead": "Typora",
+    "ready": true,
+    "search": "escribir texto md documentacion",
+    "fold": "#b9c4ff"
+  },
+  {
+    "id": "whiteboard",
+    "name": "Whiteboard",
+    "area": "Ofimática",
+    "desc": "Una pizarra para pensar en equipo.",
+    "instead": "Miro",
+    "ready": false,
+    "search": "dibujar esquema ideas lluvia post-it figjam",
+    "fold": "#b0e1fb"
+  },
+  {
+    "id": "pdf",
+    "name": "PDF",
+    "area": "Ofimática",
+    "desc": "Leer, anotar y ordenar páginas.",
+    "instead": "Acrobat",
+    "ready": false,
+    "search": "firmar formularios unir separar adobe",
+    "fold": "#f9bfe0"
+  },
+  {
+    "id": "records",
+    "name": "Records",
+    "area": "Ofimática",
+    "desc": "Bases de datos sin programar.",
+    "instead": "Airtable",
+    "ready": false,
+    "search": "datos registros access formularios",
+    "fold": "#c9c6ff"
+  },
+  {
+    "id": "site-builder",
+    "name": "Site Builder",
+    "area": "Ofimática",
+    "desc": "Crea webs con ayuda de la IA.",
+    "instead": "Lovable",
+    "ready": false,
+    "search": "pagina web diseño replit crear sitio",
+    "fold": "#d6c4ff"
+  },
+  {
+    "id": "meetings",
+    "name": "Meetings",
+    "area": "Colaboración",
+    "desc": "Videollamadas.",
+    "instead": "Zoom",
+    "ready": false,
+    "search": "reunion videollamada llamar teams meet camara",
+    "fold": "#cfc0ff"
+  },
+  {
+    "id": "teamchat",
+    "name": "Teamchat",
+    "area": "Colaboración",
+    "desc": "Conversaciones por canales.",
+    "instead": "Slack",
+    "ready": false,
+    "search": "chat mensajes equipo hablar teams",
+    "fold": "#cfc0ff"
+  },
+  {
+    "id": "email",
+    "name": "Email",
+    "area": "Colaboración",
+    "desc": "Tu correo.",
+    "instead": "Outlook",
+    "ready": false,
+    "search": "email gmail mensajes",
+    "fold": "#cfc0ff"
+  },
+  {
+    "id": "contacts",
+    "name": "Contacts",
+    "area": "Colaboración",
+    "desc": "La agenda de siempre.",
+    "instead": "Google Contacts",
+    "ready": false,
+    "search": "contactos telefono direcciones",
+    "fold": "#cfc0ff"
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "area": "Colaboración",
+    "desc": "Citas y recordatorios.",
+    "instead": "Google Calendar",
+    "ready": false,
+    "search": "calendario reuniones agenda eventos outlook",
+    "fold": "#cfc0ff"
+  },
+  {
+    "id": "signatures",
+    "name": "Signatures",
+    "area": "Colaboración",
+    "desc": "Firmar documentos a distancia.",
+    "instead": "DocuSign",
+    "ready": false,
+    "search": "firma firmar contrato",
+    "fold": "#cfc0ff"
+  },
+  {
+    "id": "photo-studio",
+    "name": "Photo Studio",
+    "area": "Creatividad",
+    "desc": "Retocar y montar fotos.",
+    "instead": "Photoshop",
+    "ready": false,
+    "search": "diseñar diseño imagen foto editar recortar",
+    "fold": "#f8c0ee"
+  },
+  {
+    "id": "video-studio",
+    "name": "Video Studio",
+    "area": "Creatividad",
+    "desc": "Montar vídeo por pistas.",
+    "instead": "Premiere Pro",
+    "ready": false,
+    "search": "editar video cortar capcut davinci final cut",
+    "fold": "#f8c0ee"
+  },
+  {
+    "id": "vector-studio",
+    "name": "Vector Studio",
+    "area": "Creatividad",
+    "desc": "Logos e ilustración.",
+    "instead": "Illustrator",
+    "ready": false,
+    "search": "diseñar diseño dibujar logotipo svg coreldraw affinity",
+    "fold": "#f8c0ee"
+  },
+  {
+    "id": "audio-studio",
+    "name": "Audio Studio",
+    "area": "Creatividad",
+    "desc": "Grabar y limpiar sonido.",
+    "instead": "Audition",
+    "ready": false,
+    "search": "voz podcast audio editar",
+    "fold": "#f8c0ee"
+  },
+  {
+    "id": "music-studio",
+    "name": "Music Studio",
+    "area": "Creatividad",
+    "desc": "Componer y mezclar.",
+    "instead": "Ableton Live",
+    "ready": false,
+    "search": "canciones musica fl studio logic",
+    "fold": "#f8c0ee"
+  },
+  {
+    "id": "3d-studio",
+    "name": "3D Studio",
+    "area": "Creatividad",
+    "desc": "Modelar en tres dimensiones.",
+    "instead": "Maya",
+    "ready": false,
+    "search": "diseñar diseño 3d sketchup render",
+    "fold": "#f8c0ee"
+  },
+  {
+    "id": "cad",
+    "name": "CAD",
+    "area": "Ingeniería",
+    "desc": "Planos en dos dimensiones.",
+    "instead": "AutoCAD",
+    "ready": false,
+    "search": "diseñar diseño planos dibujo tecnico",
+    "fold": "#a6f0e8"
+  },
+  {
+    "id": "parametric",
+    "name": "Parametric",
+    "area": "Ingeniería",
+    "desc": "Piezas que se ajustan por medidas.",
+    "instead": "SolidWorks",
+    "ready": false,
+    "search": "diseñar diseño piezas 3d fusion inventor",
+    "fold": "#a6f0e8"
+  },
+  {
+    "id": "circuits",
+    "name": "Circuits",
+    "area": "Ingeniería",
+    "desc": "Esquemas y placas electrónicas.",
+    "instead": "Altium Designer",
+    "ready": false,
+    "search": "diseñar diseño electronica pcb eagle",
+    "fold": "#a6f0e8"
+  },
+  {
+    "id": "building-design",
+    "name": "Building Design",
+    "area": "Ingeniería",
+    "desc": "Proyectos de edificios.",
+    "instead": "Revit",
+    "ready": false,
+    "search": "diseñar diseño arquitectura casa bim archicad",
+    "fold": "#a6f0e8"
+  },
+  {
+    "id": "tasks",
+    "name": "Tasks",
+    "area": "Productividad",
+    "desc": "Tareas del día.",
+    "instead": "Todoist",
+    "ready": false,
+    "search": "organizar pendientes lista recordatorios to do",
+    "fold": "#bcd2ff"
+  },
+  {
+    "id": "projects",
+    "name": "Projects",
+    "area": "Productividad",
+    "desc": "Proyectos en tableros.",
+    "instead": "Trello",
+    "ready": false,
+    "search": "organizar proyecto planificar asana monday kanban",
+    "fold": "#bcd2ff"
+  },
+  {
+    "id": "wiki",
+    "name": "Wiki",
+    "area": "Productividad",
+    "desc": "Lo que sabe tu equipo, por escrito.",
+    "instead": "Notion",
+    "ready": false,
+    "search": "documentacion conocimiento confluence",
+    "fold": "#bcd2ff"
+  },
+  {
+    "id": "time-tracking",
+    "name": "Time Tracking",
+    "area": "Productividad",
+    "desc": "Horas por tarea o por cliente.",
+    "instead": "Toggl Track",
+    "ready": false,
+    "search": "horas tiempo fichar cronometro clockify",
+    "fold": "#bcd2ff"
+  },
+  {
+    "id": "surveys",
+    "name": "Surveys",
+    "area": "Productividad",
+    "desc": "Encuestas y formularios.",
+    "instead": "Google Forms",
+    "ready": false,
+    "search": "encuesta formulario preguntas typeform",
+    "fold": "#bcd2ff"
+  },
+  {
+    "id": "accounting",
+    "name": "Accounting",
+    "area": "Finanzas",
+    "desc": "La contabilidad al día.",
+    "instead": "QuickBooks",
+    "ready": false,
+    "search": "contabilidad cuentas impuestos libro xero",
+    "fold": "#aee4fa"
+  },
+  {
+    "id": "invoicing",
+    "name": "Invoicing",
+    "area": "Finanzas",
+    "desc": "Presupuestos y facturas.",
+    "instead": "FreshBooks",
+    "ready": false,
+    "search": "factura facturar cobrar presupuesto cliente",
+    "fold": "#aee4fa"
+  },
+  {
+    "id": "expenses",
+    "name": "Expenses",
+    "area": "Finanzas",
+    "desc": "Tickets y gastos.",
+    "instead": "Expensify",
+    "ready": false,
+    "search": "gasto ticket recibo",
+    "fold": "#aee4fa"
+  },
+  {
+    "id": "cap-table",
+    "name": "Cap Table",
+    "area": "Finanzas",
+    "desc": "El reparto de una sociedad.",
+    "instead": "Carta",
+    "ready": false,
+    "search": "socios acciones participaciones inversores",
+    "fold": "#aee4fa"
+  },
+  {
+    "id": "crm",
+    "name": "CRM",
+    "area": "Negocios",
+    "desc": "Clientes y ventas.",
+    "instead": "HubSpot",
+    "ready": false,
+    "search": "cliente ventas contactos salesforce",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "help-desk",
+    "name": "Help Desk",
+    "area": "Negocios",
+    "desc": "Responder a tus clientes.",
+    "instead": "Zendesk",
+    "ready": false,
+    "search": "soporte ayuda incidencias atencion al cliente",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "contracts",
+    "name": "Contracts",
+    "area": "Negocios",
+    "desc": "Contratos y vencimientos.",
+    "instead": "Juro",
+    "ready": false,
+    "search": "contrato acuerdo",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "point-of-sale",
+    "name": "Point of Sale",
+    "area": "Negocios",
+    "desc": "Cobrar en el mostrador.",
+    "instead": "Square",
+    "ready": false,
+    "search": "tpv caja cobrar tienda vender shopify",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "inventory",
+    "name": "Inventory",
+    "area": "Negocios",
+    "desc": "Existencias y pedidos.",
+    "instead": "Zoho Inventory",
+    "ready": false,
+    "search": "inventario almacen stock productos",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "assets",
+    "name": "Assets",
+    "area": "Negocios",
+    "desc": "El material de la empresa.",
+    "instead": "Asset Panda",
+    "ready": false,
+    "search": "equipos ordenadores activos",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "hiring",
+    "name": "Hiring",
+    "area": "Negocios",
+    "desc": "Buscar y elegir personal.",
+    "instead": "Greenhouse",
+    "ready": false,
+    "search": "contratar empleo candidatos seleccion",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "shifts",
+    "name": "Shifts",
+    "area": "Negocios",
+    "desc": "Turnos y horarios.",
+    "instead": "Deputy",
+    "ready": false,
+    "search": "turno horario empleados personal",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "childcare",
+    "name": "Childcare",
+    "area": "Negocios",
+    "desc": "Gestión de guarderías.",
+    "instead": "brightwheel",
+    "ready": false,
+    "search": "guarderia niños",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "field-service",
+    "name": "Field Service",
+    "area": "Negocios",
+    "desc": "Trabajos a domicilio.",
+    "instead": "Jobber",
+    "ready": false,
+    "search": "reparaciones tecnicos visitas averias",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "legal",
+    "name": "Legal",
+    "area": "Negocios",
+    "desc": "Expedientes de un despacho.",
+    "instead": "Clio",
+    "ready": false,
+    "search": "abogado abogados casos",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "fleet",
+    "name": "Fleet",
+    "area": "Negocios",
+    "desc": "Vehículos y revisiones.",
+    "instead": "Fleetio",
+    "ready": false,
+    "search": "coche coches furgoneta taller flota",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "property-management",
+    "name": "Property Management",
+    "area": "Negocios",
+    "desc": "Alquileres e inquilinos.",
+    "instead": "Buildium",
+    "ready": false,
+    "search": "alquiler pisos casero inmobiliaria",
+    "fold": "#ccd3f7"
+  },
+  {
+    "id": "api-client",
+    "name": "API Client",
+    "area": "Desarrollo",
+    "desc": "Probar y guardar peticiones.",
+    "instead": "Postman",
+    "ready": false,
+    "search": "programar desarrollador api rest insomnia",
+    "fold": "#cfd6e6"
+  },
+  {
+    "id": "chess",
+    "name": "Chess",
+    "area": "Juegos",
+    "desc": "Ajedrez, contra otra persona o la máquina.",
+    "instead": "",
+    "ready": false,
+    "search": "ajedrez juego jugar",
+    "fold": "#e3c0ff"
+  },
+  {
+    "id": "backgammon",
+    "name": "Backgammon",
+    "area": "Juegos",
+    "desc": "El clásico de dados y fichas.",
+    "instead": "",
+    "ready": false,
+    "search": "juego jugar",
+    "fold": "#e3c0ff"
+  },
+  {
+    "id": "checkers",
+    "name": "Checkers",
+    "area": "Juegos",
+    "desc": "Damas.",
+    "instead": "",
+    "ready": false,
+    "search": "juego jugar damas",
+    "fold": "#e3c0ff"
+  },
+  {
+    "id": "solitaire",
+    "name": "Solitaire",
+    "area": "Juegos",
+    "desc": "Klondike y Spider.",
+    "instead": "",
+    "ready": false,
+    "search": "solitario cartas juego jugar",
+    "fold": "#e3c0ff"
+  },
+  {
+    "id": "sudoku",
+    "name": "Sudoku",
+    "area": "Juegos",
+    "desc": "Cuatro niveles y uno nuevo cada día.",
+    "instead": "",
+    "ready": false,
+    "search": "juego jugar numeros",
+    "fold": "#e3c0ff"
+  }
+]

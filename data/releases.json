@@ -1,0 +1,75 @@
+{
+  "notes": {
+    "version": "0.1.1",
+    "files": [
+      {
+        "os": "windows",
+        "kind": "Instalador",
+        "note": "Windows de 64 bits",
+        "size": 3239256,
+        "url": "https://github.com/Nebula-Syst/nebula-office-notes/releases/download/v0.1.1/nebula-office-notes-windows-x64-setup.exe"
+      },
+      {
+        "os": "macos",
+        "kind": "Imagen .dmg",
+        "note": "Intel y Apple Silicon",
+        "size": 7291685,
+        "url": "https://github.com/Nebula-Syst/nebula-office-notes/releases/download/v0.1.1/nebula-office-notes-macos-universal.dmg"
+      },
+      {
+        "os": "linux",
+        "kind": "AppImage",
+        "note": "Se actualiza sola",
+        "size": 16529912,
+        "url": "https://github.com/Nebula-Syst/nebula-office-notes/releases/download/v0.1.1/nebula-office-notes-linux-x64.AppImage"
+      },
+      {
+        "os": "linux",
+        "kind": "Paquete .deb",
+        "note": "Debian y Ubuntu",
+        "size": 4245788,
+        "url": "https://github.com/Nebula-Syst/nebula-office-notes/releases/download/v0.1.1/nebula-office-notes-linux-x64.deb"
+      }
+    ]
+  },
+  "mark": {
+    "version": "0.1.2",
+    "files": [
+      {
+        "os": "windows",
+        "kind": "Instalador",
+        "note": "Windows de 64 bits",
+        "size": 3371985,
+        "url": "https://github.com/Nebula-Syst/nebula-office-mark/releases/download/v0.1.2/Nebula-Office-Mark_0.1.2_x64-setup.exe"
+      },
+      {
+        "os": "linux",
+        "kind": "AppImage",
+        "note": "Se actualiza sola",
+        "size": 83360248,
+        "url": "https://github.com/Nebula-Syst/nebula-office-mark/releases/download/v0.1.2/Nebula-Office-Mark_0.1.2_amd64.AppImage"
+      },
+      {
+        "os": "linux",
+        "kind": "Paquete .deb",
+        "note": "Debian y Ubuntu",
+        "size": 5124372,
+        "url": "https://github.com/Nebula-Syst/nebula-office-mark/releases/download/v0.1.2/Nebula-Office-Mark_0.1.2_amd64.deb"
+      },
+      {
+        "os": "linux",
+        "kind": "Paquete .rpm",
+        "note": "Fedora y openSUSE",
+        "size": 5130541,
+        "url": "https://github.com/Nebula-Syst/nebula-office-mark/releases/download/v0.1.2/Nebula-Office-Mark-0.1.2-1.x86_64.rpm"
+      },
+      {
+        "os": "android",
+        "kind": "APK",
+        "note": "Android de 64 bits",
+        "size": 8359846,
+        "url": "https://github.com/Nebula-Syst/nebula-office-mark/releases/download/v0.1.2/Nebula-Office-Mark-android.apk"
+      }
+    ]
+  }
+}
