@@ -44,6 +44,7 @@ jobs:
       - name: Dejar la web en la rama «publicada»
         run: |
           if git fetch -q --depth 1 origin publicada; then parent=(-p FETCH_HEAD); else parent=(); fi
+          echo "$GITHUB_SHA" > dist/version.txt
           git add -f dist
           tree=$(git write-tree --prefix=dist/)
           if [ ${#parent[@]} -gt 0 ] && [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
