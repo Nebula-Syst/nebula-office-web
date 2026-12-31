@@ -20,9 +20,9 @@ export default {
   body: `<div class="ancho">
 <h1>Un día en Taller El Ejemplo</h1>
 <p class="entrada">Un negocio pequeño usa muchas herramientas sin darse cuenta. Así sería con todas en la misma suite.</p>
-<ol class="dia">${DAY.map(([time, id, text]) => `<li><time>${time}</time><strong>${icon(id, 54)}${byId(id).name}</strong><span>${text}</span></li>`).join('\n')}</ol>
+<ol class="dia">${DAY.map(([time, id, text]) => `<li><time>${time}</time><strong><a href="/${id}/descargar/">${icon(id, 54)}${byId(id).name}</a></strong><span>${text}</span></li>`).join('\n')}</ol>
 <section class="seccion"><h2>Y si tu negocio es otro</h2><p class="entrada">También para despachos, guarderías, alquileres o empresas con vehículos.</p>
-<ul class="otras">${others.map((a) => `<li>${icon(a.id, 50)}<span><strong>${a.name}</strong><span>${a.desc}</span></span></li>`).join('\n')}</ul></section>
-<section class="cierre seccion"><div><h2>Las apps de negocio están en camino</h2><p class="entrada">Mientras tanto, ya puedes tomar notas y escribir con Notes y Mark.</p></div><a class="boton" href="/descargas/">Ir a descargas</a></section>
+<ul class="otras">${others.map((a) => `<li>${icon(a.id, 50)}<span><strong><a href="/${a.id}/descargar/">${a.name}</a></strong><span>${a.desc}</span></span></li>`).join('\n')}</ul></section>
+<section class="cierre seccion"><div><h2>Las apps de negocio están en camino</h2><p class="entrada">Mientras tanto, ya puedes tomar notas y escribir con Notes y Mark.</p></div><div class="botones"><a class="boton" href="/notes/descargar/">Descargar Notes</a><a class="boton" href="/mark/descargar/">Descargar Mark</a></div></section>
 </div>`,
 };

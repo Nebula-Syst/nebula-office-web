@@ -12,17 +12,18 @@ export async function build() {
   await cp(new URL('src/styles.css', root), new URL('styles.css', dist));
   await cp(new URL('src/js/', root), new URL('js/', dist), { recursive: true });
   const { layout } = await import('../src/layout.mjs');
-  const paths = [];
+  const pages = [];
   for (const file of (await readdir(new URL('src/pages/', root))).sort()) {
-    const page = (await import(`../src/pages/${file}`)).default;
-    const target = new URL(page.path === '/404' ? '404.html' : `.${page.path}index.html`, dist);
-    await mkdir(new URL('./', target), { recursive: true });
-    await writeFile(target, layout(page, SITE));
-    if (page.path !== '/404') paths.push(page.path);
+    for (const page of [(await import(`../src/pages/${file}`)).default].flat()) {
+      const target = new URL(page.path === '/404' ? '404.html' : `.${page.path}index.html`, dist);
+      await mkdir(new URL('./', target), { recursive: true });
+      await writeFile(target, layout(page, SITE));
+      if (page.path !== '/404') pages.push(page);
+    }
   }
   await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-  await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-  return paths;
+  await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.hidden).map((p) => `  <url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+  return pages;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(`${(await build()).length} páginas en dist/`);

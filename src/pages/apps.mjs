@@ -2,7 +2,7 @@ import { apps, areas, esc, icon } from '../data.mjs';
 
 const card = (a) => {
   const inner = `${icon(a.id, 60)}<span><span class="nombre">${a.name}${a.ready ? ' <span class="pastilla">Disponible</span>' : ''}</span><span>${a.desc}</span>${a.instead ? `<small>En lugar de ${a.instead}</small>` : ''}</span>`;
-  return `<li data-area="${a.area}"${a.ready ? ' data-lista' : ''} data-texto="${esc(`${a.name} ${a.area} ${a.desc} ${a.instead} ${a.search}`)}">${a.ready ? `<a href="/${a.id}/">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+  return `<li data-area="${a.area}"${a.ready ? ' data-lista' : ''} data-texto="${esc(`${a.name} ${a.area} ${a.desc} ${a.instead} ${a.search}`)}"><a href="/${a.id}/${a.ready ? '' : 'descargar/'}">${inner}</a></li>`;
 };
 
 export default {

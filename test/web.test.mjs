@@ -9,7 +9,7 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const pages = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(join(dist, f), 'utf8')]);
 const all = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
 
-test('están las ocho páginas y la de error', () => assert.equal(pages.length, 9));
+test('hay una página por ruta: siete propias, una de descarga por app y la de error', () => assert.equal(pages.length, 7 + apps.length + 1));
 
 for (const [file, html] of pages) {
   test(`${file}: título, descripción y un solo h1`, () => {
@@ -43,11 +43,21 @@ test('cada app tiene icono y sale en el catálogo', () => {
 
 test('solo se ofrecen descargas de apps publicadas', () => {
   assert.deepEqual(apps.filter((a) => a.ready).map((a) => a.id).sort(), Object.keys(releases).sort());
-  const html = readFileSync(join(dist, 'descargas/index.html'), 'utf8');
-  for (const { version, files } of Object.values(releases)) {
+  for (const [id, { version, files }] of Object.entries(releases)) {
+    const html = readFileSync(join(dist, `${id}/descargar/index.html`), 'utf8');
+    const offered = all(html, /href="(https:[^"]+\/releases\/download\/[^"]+)/g);
+    assert.deepEqual(offered.sort(), files.map((f) => f.url).sort(), 'cada app ofrece solo sus archivos');
     for (const f of files) {
-      assert.ok(html.includes(`href="${f.url}"`), f.url);
       assert.ok(f.url.startsWith('https://github.com/Nebula-Syst/') && f.url.includes(`/v${version}/`), f.url);
     }
+  }
+});
+
+test('las apps en camino tienen su vista, sin nada que descargar', () => {
+  for (const a of apps.filter((x) => !x.ready)) {
+    const html = readFileSync(join(dist, `${a.id}/descargar/index.html`), 'utf8');
+    assert.ok(html.includes('En camino') && html.includes(`<h1>${a.name}</h1>`), a.id);
+    assert.doesNotMatch(html, /releases\/download/);
+    assert.match(html, /name="robots" content="noindex"/);
   }
 });

@@ -12,6 +12,8 @@ export const byId = (id) => {
   return app;
 };
 export const art = (name) => readFileSync(new URL(`art/${name}.svg`, import.meta.url), 'utf8').trim();
+/** Los dos colores del icono, para teñir la página de cada app. */
+export const colors = (id) => [...readFileSync(new URL(`../public/iconos/${id}.svg`, import.meta.url), 'utf8').matchAll(/stop-color="(#\w+)"/g)].map((m) => m[1]);
 export const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** El icono acompaña siempre al nombre escrito, por eso no lleva texto alternativo. */
 export const icon = (id, size, lazy = true) => `<img src="/iconos/${id}.svg" width="${size}" height="${size}" alt=""${lazy ? ' loading="lazy"' : ''}>`;

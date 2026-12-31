@@ -18,7 +18,7 @@ Mark es un editor de Markdown que
 enseña el resultado ${m('**')}mientras
 tecleas${m('**')}.
 
-${m('[')}Descargar Mark${m('](descargas)')}`, `<p class="app">${icon('mark', 44, false)}Mark</p><h1>Escribe a la izquierda, lee a la derecha</h1><p>Mark es un editor de Markdown que enseña el resultado <strong>mientras tecleas</strong>.</p><a class="boton" href="/descargas/">Descargar Mark</a>`)}
+${m('[')}Descargar Mark${m('](descargar)')}`, `<p class="app">${icon('mark', 44, false)}Mark</p><h1>Escribe a la izquierda, lee a la derecha</h1><p>Mark es un editor de Markdown que enseña el resultado <strong>mientras tecleas</strong>.</p><a class="boton" href="/mark/descargar/">Descargar Mark</a>`)}
 ${band(`${m('## ')}Archivos normales
 
 Tus documentos son ${m('`.md`')} en tu
@@ -34,5 +34,5 @@ ${m('| ')}Atajo${m(' | ')}Qué hace${m(' |')}
 ${m('| --- | --- |')}
 ${KEYS.map(([k, t]) => `${m('| ')}${k}${m(' | ')}${t}${m(' |')}`).join('\n')}`, `<h2>Sin levantar las manos</h2><table><tbody>${KEYS.map(([k, t]) => `<tr><th scope="row">${k}</th><td>${t}</td></tr>`).join('')}</tbody></table>`)}
 ${band(`${m('> ')}Windows, Linux, Android y web.
-${m('> ')}Todavía no hay versión para macOS.`, '<h2>Windows, Linux, Android y web</h2><p>Todavía no hay versión para macOS.</p><a class="boton" href="/descargas/">Descargar Mark</a>')}`,
+${m('> ')}Todavía no hay versión para macOS.`, '<h2>Windows, Linux, Android y web</h2><p>Todavía no hay versión para macOS.</p><a class="boton" href="/mark/descargar/">Descargar Mark</a>')}`,
 };

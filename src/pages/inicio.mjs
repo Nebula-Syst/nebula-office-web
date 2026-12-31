@@ -20,7 +20,7 @@ const dome = RINGS.map(([count, r]) => {
 const WORDS = { 8: 'Ocho', 9: 'Nueve', 10: 'Diez' };
 const LANDING = { Ofimática: '/ofimatica/', Creatividad: '/creatividad/', Finanzas: '/negocios/', Negocios: '/negocios/' };
 const index = areas.map((area) => `<div class="area"><h3>${LANDING[area] ? `<a href="${LANDING[area]}">${area}</a>` : area}</h3>
-<ul>${apps.filter((a) => a.area === area).map((a) => `<li>${icon(a.id, 34)}${a.name}</li>`).join('')}</ul></div>`).join('\n');
+<ul>${apps.filter((a) => a.area === area).map((a) => `<li><a href="/${a.id}/${a.ready ? '' : 'descargar/'}">${icon(a.id, 34)}${a.name}</a></li>`).join('')}</ul></div>`).join('\n');
 
 const card = (id, alt) => `<a class="lista" href="/${id}/">${shot(`${id}-dark`, alt)}<span class="nombre">${icon(id, 44)}${byId(id).name}</span><span>${byId(id).desc}</span></a>`;
 
@@ -32,7 +32,7 @@ export default {
   body: `<section class="portada ancho">
 <h1>Todo tu trabajo, <span class="degradado">una sola suite</span></h1>
 <p>${apps.length} apps libres para escribir, calcular, diseñar, cobrar y organizarte. Dos ya se pueden descargar y las demás están en camino.</p>
-<div class="botones"><a class="boton" href="/apps/">Ver todas las apps</a><a class="boton cristal" href="/descargas/">Descargar</a></div>
+<div class="botones"><a class="boton" href="/apps/">Ver todas las apps</a><a class="boton cristal" href="/apps/?area=Disponibles">Ver las disponibles</a></div>
 </section>
 <div class="cielo" aria-hidden="true"><div class="cupula">${dome}<img class="sol" src="/favicon.svg" width="160" height="160" alt=""></div></div>
 <div class="suelo">
