@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const json = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -17,4 +18,6 @@ export const colors = (id) => [...readFileSync(new URL(`../public/iconos/${id}.s
 export const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** El icono acompaña siempre al nombre escrito, por eso no lleva texto alternativo. */
 export const icon = (id, size, lazy = true) => `<img src="/iconos/${id}.svg" width="${size}" height="${size}" alt=""${lazy ? ' loading="lazy"' : ''}>`;
-export const shot = (name, alt, lazy = true) => `<img class="captura" src="/capturas/${name}.webp" width="1920" height="1200" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+/** La dirección cambia con la imagen: así nadie ve una captura antigua guardada en caché. */
+const mark = (path) => createHash('sha256').update(readFileSync(new URL(`../public${path}`, import.meta.url))).digest('hex').slice(0, 8);
+export const shot = (name, alt, lazy = true) => `<img class="captura" src="/capturas/${name}.webp?v=${mark(`/capturas/${name}.webp`)}" width="1920" height="1200" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
